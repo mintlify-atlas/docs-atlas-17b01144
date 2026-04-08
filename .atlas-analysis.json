@@ -1,0 +1,62 @@
+{
+  "projectType": "frontend",
+  "projectName": "Gestor de Gastos Móvil",
+  "projectDescription": "A Progressive Web App (PWA) for personal finance management that tracks income and expenses entirely offline using local browser storage.",
+  "theme": "almond",
+  "primaryColor": "#94cb04",
+  "lightColor": "#545454",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "installation"]
+          },
+          {
+            "group": "Using the App",
+            "pages": ["features/dashboard", "features/transactions", "features/data-management"]
+          },
+          {
+            "group": "PWA & Offline",
+            "pages": ["pwa/offline-support", "pwa/installation-guide"]
+          },
+          {
+            "group": "Development",
+            "pages": ["development/local-setup", "development/architecture"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Offline-first PWA with full functionality without internet connection",
+    "Interactive dashboard with Chart.js doughnut charts for expense breakdown by category",
+    "Income and expense tracking with categories (General, Alimentación, Transporte, Negocio, Servicios)",
+    "Multi-currency support (MXN, USD, EUR)",
+    "Monthly budget tracker with visual progress bar and overage alerts",
+    "PDF report export with formatted tables via jsPDF and autotable",
+    "CSV export and import for data portability and backup",
+    "Installable on Android and iOS home screens as a standalone app",
+    "All data stored locally in browser localStorage — zero server dependency",
+    "Service Worker cache management for reliable offline access"
+  ],
+  "publicApiSurface": [
+    "registrarMovimiento() — saves a new or edited income/expense entry to localStorage",
+    "editarMovimiento(id) — populates the form with an existing entry for editing",
+    "eliminarMovimiento(id) — deletes a specific movement by ID",
+    "cargarDatos() — renders the movement list and updates all dashboard totals",
+    "actualizarPresupuesto(gastosTotales?) — refreshes the monthly budget progress bar",
+    "actualizarGrafico(datosCategoria) — redraws the Chart.js doughnut chart",
+    "exportarCSV() — downloads all movements as a CSV file",
+    "importarCSV(event) — reads and merges a CSV file into existing localStorage data",
+    "exportarPDF() — generates and downloads a formatted PDF report via jsPDF",
+    "cambiarPestana(idPestana) — switches the visible tab (dashboard / registro / movimientos)",
+    "limpiarFormulario() — resets the entry form to its default blank state",
+    "resetearFiltros() — clears active search and type filters in the movement list",
+    "obtenerMovimientos() — reads and parses the movements array from localStorage",
+    "guardarMovimientos(movimientos) — serializes and writes the movements array to localStorage"
+  ]
+}

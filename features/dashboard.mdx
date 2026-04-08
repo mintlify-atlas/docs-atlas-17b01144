@@ -1,0 +1,72 @@
+---
+title: "Dashboard"
+description: "Understand your financial position at a glance using the balance summary, budget tracker, and expense chart on the Inicio tab."
+sidebarTitle: "Dashboard"
+icon: "chart-pie"
+keywords: ["dashboard", "balance", "budget", "chart", "gastos", "ingresos"]
+---
+
+The **Inicio** tab is the main dashboard. It loads automatically when you open the app and updates every time you add, edit, or delete a transaction.
+
+## Balance summary
+
+Three cards appear at the top of the dashboard, giving you an instant overview of your finances.
+
+| Card | What it shows |
+|------|---------------|
+| **Saldo Total** | Your net balance: total income minus total expenses. Turns red when negative. |
+| **Total Ingresos** | The sum of all transactions recorded as `Ingreso`. |
+| **Total Gastos** | The sum of all transactions recorded as `Gasto`. |
+
+The Saldo Total amount changes color to indicate your financial state — white when positive or zero, red when negative (in deficit).
+
+## Monthly budget
+
+The budget section lets you set a spending limit and track how close you are to reaching it.
+
+The progress bar fills as your total expenses grow. When expenses exceed the configured limit, the bar turns red to signal the budget has been exceeded.
+
+<Tip>
+  To change the budget limit, update the value in the **Presupuesto Total** spinner on the dashboard. The default is $5,000. Your custom limit is applied immediately and reflected in the progress bar.
+</Tip>
+
+## Expense distribution chart
+
+The doughnut chart breaks down your total expenses by category, so you can see where your money is going.
+
+Categories displayed in the chart:
+
+- General
+- Alimentación
+- Transporte
+- Negocio
+- Servicios
+
+Each category is assigned a distinct color. Hovering over a segment shows the category name and its total amount.
+
+<Note>
+  The chart requires an internet connection to load. It depends on Chart.js delivered via CDN. If you are offline, the chart will not render and a message will be logged to the console. All other dashboard data, including balance cards and the budget bar, works fully offline.
+</Note>
+
+## How the dashboard updates
+
+The dashboard is recalculated each time `cargarDatos()` runs. This happens automatically when you:
+
+- Open the app
+- Save a new transaction
+- Edit an existing transaction
+- Delete a transaction
+- Apply or reset a filter
+
+No manual refresh is required.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Transactions" icon="list" href="/features/transactions">
+    Record income and expense entries that power the dashboard totals.
+  </Card>
+  <Card title="Data management" icon="file-export" href="/features/data-management">
+    Export your data to PDF or CSV, or import from a CSV backup.
+  </Card>
+</CardGroup>

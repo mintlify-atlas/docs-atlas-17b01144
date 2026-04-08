@@ -1,0 +1,95 @@
+---
+title: "Offline support"
+description: "How Gestor de Gastos Móvil works without an internet connection, what the service worker caches, and which features require connectivity."
+keywords: ["offline", "PWA", "service worker", "cache", "cache-first"]
+---
+
+Gestor de Gastos Móvil is designed to work fully offline after your first visit. A service worker intercepts network requests and serves cached files so the app loads instantly — even with no connection.
+
+## What works offline vs. what requires internet
+
+| Works offline | Requires internet |
+|---|---|
+| Recording income and expense transactions | Doughnut chart visualization (Chart.js via CDN) |
+| Viewing and navigating the dashboard | PDF export (jsPDF via CDN) |
+| Editing and deleting existing entries | |
+| Filtering transactions by type and search | |
+| Viewing the balance summary | |
+| CSV export and CSV import | |
+
+When Chart.js is unavailable offline, the chart area is silently skipped. When jsPDF is unavailable, the app shows an alert:
+
+> "La exportación a PDF requiere conexión a internet para cargar las herramientas de diseño."
+
+<Tip>
+  CSV export works fully offline and is the recommended way to back up your data without an internet connection. Use **Exportar CSV** from the data management screen at any time.
+</Tip>
+
+## How the service worker caches files
+
+On the first visit, the service worker (`sw.js`) opens a cache named `gastos-blindado-v5` and stores the core app files:
+
+```javascript sw.js
+const CACHE_NAME = 'gastos-blindado-v5';
+
+const archivos = [
+  '/index.html',
+  '/static/style.css',
+  '/static/app.js',
+  '/manifest.json'
+];
+```
+
+Each file is added individually. If a file fails to cache (for example, due to a network error), the service worker logs the failure and continues — it does not abort the install.
+
+### Cache-first strategy
+
+<Note>
+  The service worker uses a **cache-first** strategy: every fetch request checks the cache before going to the network. If a cached response exists, it is returned immediately without a network round-trip. If no cache match is found, the request goes to the network. If the network request also fails (offline), the fallback is to serve `/index.html` — keeping the app shell available at all times.
+</Note>
+
+```javascript sw.js
+self.addEventListener('fetch', event => {
+  event.respondWith(
+    caches.match(event.request).then(response => {
+      if (response) return response;          // Served from cache
+      return fetch(event.request).catch(() =>
+        caches.match('/index.html')           // Offline fallback
+      );
+    })
+  );
+});
+```
+
+## How cache updates work
+
+When a new version of the app is deployed, the cache name changes (for example, from `gastos-blindado-v4` to `gastos-blindado-v5`). The updated service worker calls `self.skipWaiting()` during `install` to force immediate activation — it does not wait for existing tabs to close.
+
+During `activate`, all caches with a name other than the current `CACHE_NAME` are deleted:
+
+```javascript sw.js
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(keys => {
+      return Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      );
+    })
+  );
+});
+```
+
+This ensures stale assets from previous versions are removed and the device always runs the latest cached build.
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Installation guide" icon="mobile" href="/pwa/installation-guide">
+    Install the app to your home screen for a native-app experience.
+  </Card>
+  <Card title="Data management" icon="file-export" href="/features/data-management">
+    Export and import your data using CSV — works fully offline.
+  </Card>
+</CardGroup>

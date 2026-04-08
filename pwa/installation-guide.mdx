@@ -1,0 +1,131 @@
+---
+title: "Installation guide"
+description: "Install Gestor de Gastos Móvil to your home screen on Android, iOS, or desktop for a native-app experience — no app store required."
+keywords: ["PWA", "install", "home screen", "Android", "iOS", "desktop", "standalone"]
+---
+
+Gestor de Gastos Móvil is a Progressive Web App (PWA). You can install it directly from your browser to your home screen or desktop — no app store download required. Once installed, it opens in standalone mode without any browser chrome, and works fully offline.
+
+<Warning>
+  On iOS, PWA installation is only supported in **Safari**. Chrome, Firefox, and other browsers on iOS do not support the "Add to Home Screen" PWA install flow. If you are on an iPhone or iPad, open the app in Safari before following the steps below.
+</Warning>
+
+## Install on your device
+
+<Tabs>
+  <Tab title="Android">
+    Android Chrome supports two installation methods: an automatic install banner and a manual menu option.
+
+    **Option A — install banner**
+
+    <Steps>
+      <Step title="Open the app in Chrome">
+        Navigate to the app URL in Chrome on your Android device. After a few seconds, Chrome may display an install banner at the bottom of the screen.
+      </Step>
+      <Step title="Tap the banner">
+        Tap **Add to Home Screen** in the banner prompt.
+      </Step>
+      <Step title="Confirm">
+        Tap **Add** in the confirmation dialog. The app icon appears on your home screen.
+      </Step>
+    </Steps>
+
+    **Option B — three-dot menu**
+
+    <Steps>
+      <Step title="Open the app in Chrome">
+        Navigate to the app URL in Chrome on your Android device.
+      </Step>
+      <Step title="Open the menu">
+        Tap the three-dot menu icon in the top-right corner of Chrome.
+      </Step>
+      <Step title="Tap Add to Home Screen">
+        Select **Add to Home Screen** from the menu.
+      </Step>
+      <Step title="Confirm">
+        Tap **Add** in the confirmation dialog. The app icon appears on your home screen.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="iOS">
+    <Steps>
+      <Step title="Open the app in Safari">
+        Navigate to the app URL in **Safari** on your iPhone or iPad. PWA installation is not available in other iOS browsers.
+      </Step>
+      <Step title="Tap the Share button">
+        Tap the **Share** button (the box with an arrow pointing up) in the Safari toolbar.
+      </Step>
+      <Step title="Tap Add to Home Screen">
+        Scroll down in the share sheet and tap **Add to Home Screen**.
+      </Step>
+      <Step title="Confirm">
+        Optionally edit the app name, then tap **Add** in the top-right corner. The app icon appears on your home screen.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Desktop">
+    Chrome and Edge on desktop both support PWA installation via the address bar.
+
+    **Chrome**
+
+    <Steps>
+      <Step title="Open the app in Chrome">
+        Navigate to the app URL in Chrome on your computer.
+      </Step>
+      <Step title="Click the install icon">
+        Look for the install icon (a monitor with a download arrow) in the right side of the address bar and click it. If the icon is not visible, open the three-dot menu and select **Install app** or **Install Gestor de Gastos Móvil**.
+      </Step>
+      <Step title="Confirm installation">
+        Click **Install** in the dialog. The app opens immediately in its own window.
+      </Step>
+    </Steps>
+
+    **Edge**
+
+    <Steps>
+      <Step title="Open the app in Edge">
+        Navigate to the app URL in Microsoft Edge on your computer.
+      </Step>
+      <Step title="Click the install icon">
+        Click the install icon in the address bar, or open the three-dot menu and select **Apps** → **Install this site as an app**.
+      </Step>
+      <Step title="Confirm installation">
+        Click **Install** in the dialog. The app opens in a standalone window.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## After installation
+
+Once installed, the app behaves like a native application:
+
+- **Standalone mode** — the app opens in its own window without browser navigation bars, tabs, or address bar.
+- **Portrait orientation** — the app is locked to portrait orientation on mobile devices, as defined in the manifest.
+- **Home screen icon** — the launcher uses a 192×192 maskable icon on Android and a 512×512 icon for splash screens and other contexts.
+
+<Note>
+  After installation, the app works fully offline. The service worker caches all core files on first load, so you can record transactions, view your dashboard, and export CSV data with no internet connection. See [Offline support](/pwa/offline-support) for a full breakdown of what is and is not available offline.
+</Note>
+
+## App identity (from manifest)
+
+| Property | Value |
+|---|---|
+| Name | Gestor de Gastos Móvil |
+| Short name | Mis Gastos |
+| Display mode | standalone |
+| Orientation | portrait |
+| Theme color | `#2980b9` |
+| Background color | `#f4f6f9` |
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Offline support" icon="wifi-slash" href="/pwa/offline-support">
+    Understand how the service worker and cache-first strategy keep the app available offline.
+  </Card>
+  <Card title="Dashboard" icon="chart-pie" href="/features/dashboard">
+    Explore the main screen after installation.
+  </Card>
+</CardGroup>

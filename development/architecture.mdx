@@ -1,0 +1,186 @@
+---
+title: "Architecture"
+description: "How Gestor de Gastos Móvil is structured — files, data flow, UI layers, and the Service Worker strategy."
+keywords: ["architecture", "service worker", "localstorage", "data model", "css variables", "chart.js", "jspdf"]
+---
+
+Gestor de Gastos Móvil is a single-page application with no build step. The browser executes the source files directly. All persistent state lives in `localStorage`.
+
+## File structure
+
+```text
+Manejo-de-Gastos/
+├── AppGeneral/
+│   ├── index.html        — UI structure (all tabs, forms, and containers)
+│   ├── manifest.json     — PWA metadata (name, icons, display mode, theme color)
+│   ├── sw.js             — Service Worker (cache-first strategy, offline fallback)
+│   └── static/
+│       ├── app.js        — All application logic (~408 lines)
+│       ├── style.css     — All styles (~316 lines, mobile-first)
+│       └── icons/
+│           ├── icono-192x192.png   — Maskable launcher icon
+│           └── icono-512x512.png   — Splash screen icon
+├── LICENSE
+└── README.md
+```
+
+| File | Purpose |
+|---|---|
+| `index.html` | Full UI structure — all tabs, forms, and containers are in this one file |
+| `manifest.json` | PWA metadata: name, icons, display mode, theme colors |
+| `sw.js` | Service Worker — cache-first strategy, asset precaching, offline fallback |
+| `static/app.js` | All application logic (~408 lines), organized into labeled sections |
+| `static/style.css` | All styles (~316 lines), mobile-first with CSS custom properties |
+| `static/icons/` | PWA icons at 192 × 192 and 512 × 512 pixels |
+
+## Data layer
+
+All data is persisted in the browser's `localStorage` under a single key.
+
+```javascript
+localStorage.key: 'finanzas_movimientos'
+// Value: JSON-serialized array of movement objects
+```
+
+### Data model
+
+Each financial movement is a plain JavaScript object:
+
+```javascript
+{
+  id: Date.now().toString(),   // timestamp-based unique ID (string)
+  fecha: "2024-01-15",         // ISO date, YYYY-MM-DD
+  descripcion: "string",       // free-text description
+  tipo: "Gasto" | "Ingreso",   // transaction type
+  categoria: "General"         // one of:
+           | "Alimentación"    //   General, Alimentación, Transporte,
+           | "Transporte"      //   Negocio, Servicios
+           | "Negocio"
+           | "Servicios",
+  monto: 350.00,               // positive float
+  moneda: "MXN" | "USD" | "EUR",
+  notas: "string"              // optional free-text notes
+}
+```
+
+### Read/write functions
+
+| Function | Description |
+|---|---|
+| `obtenerMovimientos()` | Reads and parses the JSON array from `localStorage`. Returns `[]` if the key is absent. |
+| `guardarMovimientos(movimientos)` | Serializes the array to JSON and writes it back to `localStorage`. |
+
+## UI layer
+
+The app renders a single HTML page with three tabs. Switching tabs hides and shows content sections — there is no client-side router.
+
+| Tab | `id` | Primary functions |
+|---|---|---|
+| Dashboard (Inicio) | `tab-dashboard` | `cargarDatos()`, `actualizarPresupuesto()`, `actualizarGrafico()` |
+| Registro (entry form) | `tab-registro` | `registrarMovimiento()`, `editarMovimiento(id)`, `limpiarFormulario()` |
+| Movimientos (list) | `tab-movimientos` | `cargarDatos()`, `resetearFiltros()`, `eliminarMovimiento(id)` |
+
+Tab navigation is controlled by `cambiarPestana(idPestana)`, which toggles the `activa` CSS class on tab content panels and `activo` on the corresponding nav buttons.
+
+## External dependencies
+
+All three dependencies are loaded from CDN at runtime. There is no `package.json` or local installation.
+
+```html
+<!-- index.html -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js" defer></script>
+```
+
+| Library | Version | Use |
+|---|---|---|
+| Chart.js | latest (CDN) | Doughnut chart on the dashboard tab |
+| jsPDF | 2.5.1 | PDF generation for the export feature |
+| jsPDF-autotable | 3.5.28 | Formatted table layout inside the PDF export |
+
+<Note>
+  These CDN scripts are **not** included in the Service Worker's precache list. They are fetched fresh from the network each time they are needed. PDF export and the doughnut chart therefore always require an internet connection — there is no offline fallback for them.
+</Note>
+
+## Service Worker strategy
+
+The Service Worker (`sw.js`) uses a **cache-first** strategy with a network fallback:
+
+1. On install, it precaches all app assets under the key `gastos-blindado-v5`.
+2. For every fetch, it checks the cache first.
+3. If the resource is not in the cache, it fetches from the network and caches the response.
+4. If the network is also unavailable, it returns `index.html` as an offline fallback.
+
+`self.skipWaiting()` is called during `install` so that an updated Service Worker takes control immediately without waiting for all tabs to close.
+
+To invalidate the cache after a code change, update the `CACHE_NAME` constant:
+
+```javascript
+// sw.js
+const CACHE_NAME = 'gastos-blindado-v5'; // bump version to force cache refresh
+```
+
+## CSS architecture
+
+All styles are in a single file (`static/style.css`, ~316 lines) using a mobile-first approach with a max-width of 600 px.
+
+### CSS custom properties
+
+Colors and borders are defined as custom properties on `:root`, making global theme changes straightforward:
+
+```css
+:root {
+    --bg-fondo:       #f4f6f9;  /* page background */
+    --bg-tarjeta:     #ffffff;  /* card/panel background */
+    --color-primario: #2980b9;  /* primary action color */
+    --color-ingreso:  #27ae60;  /* income indicator (green) */
+    --color-gasto:    #e74c3c;  /* expense indicator (red) */
+    --texto-oscuro:   #2c3e50;  /* primary text */
+    --texto-claro:    #7f8c8d;  /* secondary/muted text */
+    --borde:          #e0e0e0;  /* border color */
+}
+```
+
+## Function reference
+
+<AccordionGroup>
+  <Accordion title="Navigation">
+    | Function | Description |
+    |---|---|
+    | `cambiarPestana(idPestana)` | Shows the selected tab panel and updates the active state on the tab buttons. |
+  </Accordion>
+
+  <Accordion title="Data layer">
+    | Function | Description |
+    |---|---|
+    | `obtenerMovimientos()` | Reads the movements array from `localStorage`. Returns `[]` if empty. |
+    | `guardarMovimientos(movimientos)` | Writes the movements array to `localStorage` as JSON. |
+  </Accordion>
+
+  <Accordion title="Registration and editing">
+    | Function | Description |
+    |---|---|
+    | `registrarMovimiento()` | Reads the form fields, validates input, creates a new movement object, and saves it. |
+    | `editarMovimiento(id)` | Populates the form with the data from the movement matching `id` for editing. |
+    | `eliminarMovimiento(id)` | Removes the movement with the given `id` from the array and saves the result. |
+    | `limpiarFormulario()` | Resets all form fields to their default/empty state. |
+  </Accordion>
+
+  <Accordion title="Rendering, filters, and dashboard">
+    | Function | Description |
+    |---|---|
+    | `cargarDatos()` | Re-renders the movements list and updates dashboard totals, applying any active filters. |
+    | `resetearFiltros()` | Clears all active filter inputs and re-renders the full movements list. |
+    | `actualizarPresupuesto(gastosTotales?)` | Updates the monthly budget progress bar. Accepts total expenses as an argument; recalculates from localStorage if omitted. Turns the bar red when the limit is exceeded. |
+    | `actualizarGrafico(datosCategoria)` | Rebuilds the Chart.js doughnut chart using the provided category-to-total map. Silently skips rendering if Chart.js is not loaded (offline). |
+  </Accordion>
+
+  <Accordion title="Export and import">
+    | Function | Description |
+    |---|---|
+    | `exportarCSV()` | Serializes all movements to a CSV string and triggers a browser download. |
+    | `importarCSV(event)` | Reads a CSV file selected by the user, parses the rows, and merges them into the existing data. |
+    | `exportarPDF()` | Uses jsPDF and jsPDF-autotable to generate a formatted PDF report and triggers a download. |
+  </Accordion>
+</AccordionGroup>

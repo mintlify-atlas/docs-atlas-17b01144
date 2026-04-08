@@ -1,97 +1,56 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Gestor de Gastos Móvil"
+description: "A privacy-first Progressive Web App for personal finance management — track income and expenses entirely offline, directly on your device."
 ---
 
-## Setting up
+Take control of your personal finances with **Gestor de Gastos Móvil** — a lightweight, installable PWA that works entirely offline. Your data stays on your device, always private, always available.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Learn what Gestor de Gastos Móvil is and how it keeps your financial data private and available offline.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Installation" icon="mobile" href="/installation">
+    Install the app on your Android or iOS device in minutes — no app store required.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Dashboard" icon="chart-pie" href="/features/dashboard">
+    Understand your finances at a glance with the interactive balance summary and expense chart.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Transactions" icon="list" href="/features/transactions">
+    Record, edit, filter, and delete income and expense entries with full category and currency support.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Get started in three steps
 
-Everything you need to create world-class documentation.
+<Steps>
+  <Step title="Open the app">
+    Visit [jasonmm24.github.io/Manejo-de-Gastos/AppGeneral](https://jasonmm24.github.io/Manejo-de-Gastos/AppGeneral) from your mobile browser or desktop.
+  </Step>
+  <Step title="Install to your home screen">
+    Tap **Add to Home Screen** (Chrome/Safari) to install the app as a native-feeling shortcut. It works fully offline after installation.
+  </Step>
+  <Step title="Record your first transaction">
+    Go to the **Registro** tab, fill in the date, description, amount, and category, then tap **Guardar** to save your first income or expense entry.
+  </Step>
+</Steps>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+## Key features
 
-## Need inspiration?
+<CardGroup cols={2}>
+  <Card title="Offline-first" icon="wifi-slash" href="/pwa/offline-support">
+    Full functionality with no internet connection required after the first visit.
+  </Card>
+  <Card title="Visual dashboard" icon="chart-donut" href="/features/dashboard">
+    Chart.js doughnut chart breaks down expenses by category in real time.
+  </Card>
+  <Card title="Data export" icon="file-export" href="/features/data-management">
+    Export your movements to PDF or CSV — or import from a CSV file.
+  </Card>
+  <Card title="Developer guide" icon="code" href="/development/local-setup">
+    Run the app locally and explore the architecture to contribute or extend it.
+  </Card>
+</CardGroup>
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Note>
+  All data is stored locally in your browser's `localStorage`. Nothing is sent to any server. To back up your data, use the CSV export feature.
+</Note>

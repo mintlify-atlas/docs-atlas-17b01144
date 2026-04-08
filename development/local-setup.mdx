@@ -1,0 +1,92 @@
+---
+title: "Local setup"
+description: "Run Gestor de Gastos Móvil locally for development and testing."
+keywords: ["local development", "development server", "python", "http-server", "service worker"]
+---
+
+The project has no build step — it is plain HTML, CSS, and JavaScript served as static files. You only need Git and a static file server to get started.
+
+<Warning>
+  Opening `index.html` directly with the `file://` protocol will not work. Service Workers require an HTTP or HTTPS context. Always use a local server.
+</Warning>
+
+## Prerequisites
+
+- **Git** — to clone the repository
+- **Python 3** (built-in on macOS/Linux) or any other static file server
+
+## Set up
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/jasonmm24/Manejo-de-Gastos.git
+    cd Manejo-de-Gastos
+    ```
+  </Step>
+
+  <Step title="Start a local server">
+    Launch a static file server from the repository root. Choose whichever option suits your environment:
+
+    <CodeGroup>
+
+    ```bash Python 3
+    python -m http.server 8000
+    ```
+
+    ```bash npx http-server
+    npx http-server -p 8000
+    ```
+
+    ```text VS Code Live Server
+    1. Install the "Live Server" extension (ritwickdey.LiveServer).
+    2. Right-click index.html inside AppGeneral/ and select
+       "Open with Live Server".
+    ```
+
+    </CodeGroup>
+  </Step>
+
+  <Step title="Open the app">
+    Navigate to the `AppGeneral` subfolder in your browser:
+
+    ```
+    http://localhost:8000/AppGeneral
+    ```
+
+    The app loads, registers the Service Worker, and caches all assets on the first visit.
+  </Step>
+</Steps>
+
+## Why a server is required
+
+Service Workers are a security-restricted browser API. Browsers only allow them to register on pages served over `http://` or `https://`. When you open a file directly with `file://`, the browser blocks Service Worker registration, which means:
+
+- The app will not cache assets for offline use.
+- The PWA install prompt will not appear.
+- Cache-first responses will not function as documented.
+
+Any local HTTP server — including Python's built-in one — satisfies this requirement.
+
+## Development tips
+
+<Tip>
+  Open **DevTools** and go to the **Application** tab to inspect Service Worker status, cache storage contents, and `localStorage` data all in one place. This is the primary debugging surface for this project.
+</Tip>
+
+| Task | Where to look |
+|---|---|
+| Inspect stored transactions | Application → Storage → Local Storage → `finanzas_movimientos` |
+| Check Service Worker lifecycle | Application → Service Workers |
+| View cached files | Application → Cache Storage → `gastos-blindado-v5` |
+| Watch network vs. cache hits | Network tab (check "Disable cache" to force network fetches) |
+
+### Clearing the Service Worker cache between test runs
+
+When you change `sw.js` or want to test a cold-cache scenario:
+
+1. Go to **Application → Storage** in DevTools.
+2. Click **Clear site data** to remove all caches and localStorage at once.
+3. Reload the page to trigger a fresh install of the Service Worker.
+
+Alternatively, bump the `CACHE_NAME` constant in `sw.js` to a new version string — the old cache will be deleted automatically on the next visit.

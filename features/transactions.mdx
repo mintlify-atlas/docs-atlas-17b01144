@@ -1,0 +1,106 @@
+---
+title: "Transactions"
+description: "Record, edit, filter, and delete income and expense entries from the Registro tab."
+sidebarTitle: "Transactions"
+icon: "list"
+keywords: ["transactions", "movimientos", "registro", "ingresos", "gastos", "categories", "currency"]
+---
+
+The **Registro** tab is where you manage all financial movements. From here you can record new transactions, edit existing ones, filter the list, and delete entries you no longer need.
+
+## Recording a new transaction
+
+<Steps>
+  <Step title="Open the Registro tab">
+    Tap **Registro** in the bottom navigation bar. The form appears at the top of the screen.
+  </Step>
+  <Step title="Fill in the transaction form">
+    Complete all required fields. See the field reference table below for details on each input.
+  </Step>
+  <Step title="Save the transaction">
+    Tap **Guardar**. The app validates the form and, if all required fields are valid, saves the entry to `localStorage` and refreshes the transaction list immediately.
+  </Step>
+</Steps>
+
+### Transaction form fields
+
+| Field | Input type | Required | Description |
+|-------|-----------|----------|-------------|
+| **Fecha** | Date picker | Yes | The date of the transaction. |
+| **Descripción** | Text input | Yes | A brief label for the transaction (e.g., "Compra supermercado"). |
+| **Tipo** | Dropdown | Yes | `Gasto` for an expense, `Ingreso` for income. |
+| **Categoría** | Dropdown | Yes | The spending category. See [categories](#categories) below. |
+| **Monto** | Number input | Yes | The transaction amount. Must be a positive number greater than zero. |
+| **Moneda** | Dropdown | Yes | The currency. See [currencies](#currencies) below. |
+| **Notas** | Text area | No | Optional free-text notes (e.g., "Tienda de la esquina"). |
+
+### Categories
+
+The following categories are available in the **Categoría** dropdown:
+
+- `General`
+- `Alimentación`
+- `Transporte`
+- `Negocio`
+- `Servicios`
+
+### Currencies
+
+The following currencies are available in the **Moneda** dropdown:
+
+| Code | Currency |
+|------|----------|
+| `MXN` | Mexican peso |
+| `USD` | US dollar |
+| `EUR` | Euro |
+
+## Editing a transaction
+
+To update an existing entry:
+
+1. Locate the transaction in the list.
+2. Tap the **edit** icon on that row.
+3. The form at the top of the page is populated with the transaction's current values.
+4. Make your changes and tap **Guardar** to save.
+
+The transaction is updated in place and the list refreshes automatically.
+
+## Deleting a transaction
+
+<Warning>
+  Deletion is permanent. Once you confirm the dialog, the transaction is removed from `localStorage` and cannot be recovered. Export a CSV backup before deleting entries you may need later.
+</Warning>
+
+To delete a transaction:
+
+1. Locate the entry in the list.
+2. Tap the **delete** icon on that row.
+3. A confirmation dialog appears. Confirm to proceed.
+
+The entry is removed and the dashboard totals update immediately.
+
+## Filtering and searching
+
+Use the controls above the transaction list to narrow down what you see.
+
+| Control | Purpose |
+|---------|---------|
+| **Buscar** (search box) | Filters by description. The search is case-insensitive and applies in real time as you type. |
+| **Filtro** (type dropdown) | Filters by transaction type: `Todos`, `Gasto`, or `Ingreso`. |
+
+To clear all active filters and return to the full list, tap **Resetear Filtros**. This clears the search box, resets the type dropdown to `Todos`, and reloads all transactions.
+
+<Note>
+  Filters affect only the displayed list. They do not modify, hide, or delete any stored data. All transactions remain in `localStorage` regardless of the active filter.
+</Note>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Dashboard" icon="chart-pie" href="/features/dashboard">
+    See how your transactions roll up into balance totals and the expense chart.
+  </Card>
+  <Card title="Data management" icon="file-export" href="/features/data-management">
+    Export your transaction history or import a CSV backup.
+  </Card>
+</CardGroup>

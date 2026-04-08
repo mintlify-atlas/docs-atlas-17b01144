@@ -1,0 +1,94 @@
+---
+title: "Introduction"
+description: "Gestor de Gastos Móvil is a privacy-first Progressive Web App for tracking personal income and expenses — no account, no server, no internet required after setup."
+keywords: ["pwa", "personal finance", "expense tracker", "offline", "privacy"]
+---
+
+**Gestor de Gastos Móvil** (Mobile Expense Manager) is a lightweight, installable web app for recording and controlling your personal finances. It runs entirely in your browser, stores all data on your device, and works fully offline — no sign-up, no subscription, no server ever receives your financial data.
+
+<Note>
+  All data is saved to your browser's `localStorage` under the key `finanzas_movimientos`. Nothing leaves your device. To back up your data, use the built-in CSV export.
+</Note>
+
+## Why Gestor de Gastos Móvil
+
+Most personal finance tools require an account and send your data to remote servers. Gestor de Gastos Móvil takes a different approach:
+
+- **Offline-first** — the Service Worker caches all app assets on your first visit. After that, the app loads and functions with no internet connection.
+- **No server dependency** — there is no backend, no database, no API. Your data lives in `localStorage` on your own device.
+- **Instant setup** — open the URL and start recording transactions immediately. Installation to your home screen is optional.
+- **Zero cost** — the app is hosted on GitHub Pages and requires no payment or registration.
+
+## Key features
+
+<CardGroup cols={2}>
+  <Card title="Dashboard" icon="chart-pie" href="/features/dashboard">
+    A real-time summary of your balance, total income, and total expenses, with a Chart.js doughnut chart breaking down spending by category.
+  </Card>
+  <Card title="Transaction management" icon="list" href="/features/transactions">
+    Record income and expense entries with date, description, amount, category (General, Alimentación, Transporte, Negocio, Servicios), and currency (MXN, USD, EUR).
+  </Card>
+  <Card title="Data import and export" icon="file-export" href="/features/data-management">
+    Export your transaction history to PDF or CSV. Import existing records from a CSV file to migrate or restore data.
+  </Card>
+  <Card title="Offline support" icon="wifi-slash" href="/pwa/offline-support">
+    A Service Worker (`sw.js`) caches the full app shell on first load. The app remains fully functional without any network connection.
+  </Card>
+  <Card title="Home screen installation" icon="mobile" href="/pwa/installation-guide">
+    Install directly from Chrome (Android) or Safari (iOS) — no app store required. The app behaves like a native app with standalone display mode.
+  </Card>
+  <Card title="Multi-currency support" icon="coins" href="/features/transactions">
+    Log transactions in Mexican Peso (MXN), US Dollar (USD), or Euro (EUR) to handle mixed-currency finances.
+  </Card>
+</CardGroup>
+
+## Technology stack
+
+The app is built with standard web technologies — no framework, no build step, no npm.
+
+| Technology | Role |
+|---|---|
+| Vanilla JavaScript (ES6+) | Application logic, DOM manipulation, localStorage access |
+| HTML5 | Structure and PWA manifest |
+| CSS3 | Responsive, mobile-first layout and styling |
+| Service Worker (`sw.js`) | Offline caching and asset management |
+| Chart.js | Doughnut chart for expense category breakdown |
+| jsPDF + autotable | PDF export (loaded from CDN — requires internet for first PDF export) |
+| Web App Manifest | Home screen installation metadata (`name`, `theme_color`, `display`, etc.) |
+
+<Tip>
+  PDF export uses jsPDF and autotable loaded from a CDN. If you are fully offline, PDF export will not work. CSV export is always available offline.
+</Tip>
+
+## App structure
+
+The interface is organized into three tabs:
+
+- **Inicio (Dashboard)** — balance overview and expense chart
+- **Registro (Transaction form)** — add new income or expense entries
+- **Movimientos (Transaction list)** — view, filter, and delete recorded transactions
+
+## Try the app
+
+The live app is hosted on GitHub Pages:
+
+**[jasonmm24.github.io/Manejo-de-Gastos/AppGeneral](https://jasonmm24.github.io/Manejo-de-Gastos/AppGeneral)**
+
+Open this URL in Chrome (Android or desktop) or Safari (iOS) to start using the app immediately.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="mobile" href="/installation">
+    Install the app on your Android or iOS home screen for the best offline experience.
+  </Card>
+  <Card title="Dashboard" icon="chart-pie" href="/features/dashboard">
+    Learn how the balance summary and expense chart work.
+  </Card>
+  <Card title="Transactions" icon="list" href="/features/transactions">
+    Record your first income and expense entries.
+  </Card>
+  <Card title="Data management" icon="file-export" href="/features/data-management">
+    Export to PDF or CSV, and import existing records.
+  </Card>
+</CardGroup>

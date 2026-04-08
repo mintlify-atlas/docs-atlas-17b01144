@@ -1,0 +1,108 @@
+---
+title: "Installation"
+description: "Install Gestor de Gastos Móvil on your Android or iOS device, use it on desktop, or run it locally for development."
+keywords: ["install", "pwa", "home screen", "android", "ios", "offline"]
+---
+
+Gestor de Gastos Móvil is a Progressive Web App — you can use it directly in the browser or install it to your home screen for a native app experience. No app store, no download, no account required.
+
+<Note>
+  After your first visit, the Service Worker caches all app assets. The app loads and works fully offline from that point forward, even without a network connection.
+</Note>
+
+## Mobile installation
+
+Installing to your home screen gives you an app icon, standalone full-screen display, and guaranteed offline access.
+
+<Tabs>
+  <Tab title="Android (Chrome)">
+    <Steps>
+      <Step title="Open the app in Chrome">
+        Navigate to [jasonmm24.github.io/Manejo-de-Gastos/AppGeneral](https://jasonmm24.github.io/Manejo-de-Gastos/AppGeneral) in Google Chrome on your Android device.
+      </Step>
+      <Step title="Wait for the install prompt">
+        After a few seconds, Chrome may show a banner at the bottom of the screen reading **Add Gestor de Gastos Móvil to Home screen**. Tap **Add** to install immediately.
+      </Step>
+      <Step title="Install manually if no prompt appears">
+        If the automatic banner does not appear, tap the **three-dot menu** (⋮) in the top-right corner of Chrome, then tap **Add to Home screen**. Confirm by tapping **Add** in the dialog.
+      </Step>
+      <Step title="Launch from your home screen">
+        Find the **Mis Gastos** icon on your home screen and tap it. The app opens in standalone mode — no browser address bar, no browser chrome.
+      </Step>
+    </Steps>
+
+    <Tip>
+      The install option only appears after the Service Worker has registered. If you do not see it, reload the page once and try again.
+    </Tip>
+  </Tab>
+  <Tab title="iOS (Safari)">
+    <Steps>
+      <Step title="Open the app in Safari">
+        Navigate to [jasonmm24.github.io/Manejo-de-Gastos/AppGeneral](https://jasonmm24.github.io/Manejo-de-Gastos/AppGeneral) in Safari on your iPhone or iPad. PWA installation is only supported in Safari on iOS — Chrome and Firefox on iOS do not support this feature.
+      </Step>
+      <Step title="Open the Share menu">
+        Tap the **Share** button at the bottom of the screen (the box with an arrow pointing up).
+      </Step>
+      <Step title="Tap Add to Home Screen">
+        Scroll down in the Share sheet and tap **Add to Home Screen**.
+      </Step>
+      <Step title="Confirm the name and add">
+        iOS pre-fills the name as **Mis Gastos** (from the manifest `short_name`). You can edit the name if you prefer. Tap **Add** in the top-right corner.
+      </Step>
+      <Step title="Launch from your home screen">
+        Find the **Mis Gastos** icon on your home screen and tap it. The app opens in standalone portrait mode.
+      </Step>
+    </Steps>
+
+    <Note>
+      On iOS, each PWA has its own isolated `localStorage`. Data saved in Safari's browser tab is separate from data in the installed home screen app. Use CSV export to transfer data between the two.
+    </Note>
+  </Tab>
+</Tabs>
+
+## Desktop installation
+
+On desktop you can install the app via Chrome or simply use it in any modern browser.
+
+### Install via Chrome
+
+<Steps>
+  <Step title="Open the app in Chrome">
+    Navigate to [jasonmm24.github.io/Manejo-de-Gastos/AppGeneral](https://jasonmm24.github.io/Manejo-de-Gastos/AppGeneral).
+  </Step>
+  <Step title="Click the install icon">
+    Look for the install icon (a monitor with a download arrow) in the Chrome address bar on the right side. Click it, then click **Install** in the confirmation dialog.
+  </Step>
+  <Step title="Launch from your desktop or app launcher">
+    Chrome adds a shortcut to your desktop or application launcher. The app opens in a standalone window without browser navigation.
+  </Step>
+</Steps>
+
+<Tip>
+  If you do not see the install icon, open Chrome's menu (⋮) and look for **Cast, save, and share > Install Gestor de Gastos Móvil**.
+</Tip>
+
+### Use in any browser
+
+No installation is required. Open [jasonmm24.github.io/Manejo-de-Gastos/AppGeneral](https://jasonmm24.github.io/Manejo-de-Gastos/AppGeneral) in any modern browser (Chrome, Firefox, Edge, Safari) and use the app directly. All features work in the browser tab — the only difference is you will not get the standalone app window.
+
+## Developer local setup
+
+If you want to run the app locally to explore or modify the source code, see the [local setup guide](/development/local-setup). Because the project uses vanilla JavaScript with no build step or npm dependencies, setup is minimal — you only need a static file server.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Offline support" icon="wifi-slash" href="/pwa/offline-support">
+    Learn how the Service Worker caches assets and what works without a connection.
+  </Card>
+  <Card title="Dashboard" icon="chart-pie" href="/features/dashboard">
+    Explore the balance summary and expense breakdown chart.
+  </Card>
+  <Card title="Transactions" icon="list" href="/features/transactions">
+    Record your first income or expense entry.
+  </Card>
+  <Card title="Data management" icon="file-export" href="/features/data-management">
+    Back up your data with CSV export or restore it with CSV import.
+  </Card>
+</CardGroup>

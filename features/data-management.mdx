@@ -1,0 +1,141 @@
+---
+title: "Data management"
+description: "Export your transaction history to PDF or CSV, import data from a CSV file, and understand how your data is stored locally."
+sidebarTitle: "Data management"
+icon: "file-export"
+keywords: ["export", "import", "CSV", "PDF", "backup", "localStorage", "data"]
+---
+
+All your financial data lives on your device. This page explains how to export it for reporting or backup purposes, how to import data from a CSV file, and how local storage works.
+
+## PDF export
+
+The PDF export generates a formatted report of all your transactions, suitable for sharing or record-keeping.
+
+<Warning>
+  PDF export requires an active internet connection. The app loads the `jsPDF` library from a CDN at export time. If you are offline, the export will fail. Use CSV export as your offline backup method instead.
+</Warning>
+
+### What the PDF includes
+
+| Section | Content |
+|---------|---------|
+| Transaction table | Fecha, Descripción, Tipo, Categoría, Monto for every entry |
+| Summary | Total Ingresos, Total Gastos, Saldo Final |
+
+### File name format
+
+```
+Reporte_Gastos_YYYY-MM-DD.pdf
+```
+
+For example, a report generated on January 15, 2024 downloads as `Reporte_Gastos_2024-01-15.pdf`.
+
+## CSV export
+
+CSV export saves all your transactions to a comma-separated file that you can open in any spreadsheet application or re-import later.
+
+### Column headers
+
+```
+ID,Fecha,Desc,Cat,Tipo,Monto,Moneda,Notas
+```
+
+### File name format
+
+```
+Gastos_YYYY-MM-DD.csv
+```
+
+### Example file
+
+```csv
+ID,Fecha,Desc,Cat,Tipo,Monto,Moneda,Notas
+1700000000000,2024-01-15,Compra supermercado,Alimentación,Gasto,350.00,MXN,Tienda de la esquina
+1700000001000,2024-01-16,Salario enero,General,Ingreso,15000.00,MXN,
+1700000002000,2024-01-17,Metro mensual,Transporte,Gasto,450.00,MXN,Tarjeta recargada
+```
+
+<Tip>
+  Export a CSV file regularly as a backup. Because all data is stored in `localStorage`, clearing your browser storage or switching devices will erase your transactions. A CSV export lets you restore your history at any time using the import feature.
+</Tip>
+
+## CSV import
+
+You can import transactions from a CSV file that matches the expected format. This is useful for restoring from a backup or migrating data from another device.
+
+### How to import
+
+<Steps>
+  <Step title="Open the import control">
+    On the **Lista** tab (Movimientos), tap the **Importar CSV** button and select your `.csv` file using the file picker.
+  </Step>
+  <Step title="File is processed">
+    The app reads the file, skips the header row, and parses each remaining row as a transaction.
+  </Step>
+  <Step title="Duplicates are skipped">
+    Each transaction is identified by its `ID` field. If a record with the same ID already exists in your local storage, it is not imported again. Only new entries are added.
+  </Step>
+  <Step title="List is sorted">
+    After import completes, all transactions are re-sorted by date (newest first) and the dashboard updates automatically.
+  </Step>
+</Steps>
+
+### Expected format
+
+The import file must use the same column order as the export format:
+
+```
+ID,Fecha,Desc,Cat,Tipo,Monto,Moneda,Notas
+```
+
+| Column | Format | Example |
+|--------|--------|---------|
+| `ID` | Numeric string (timestamp) | `1700000000000` |
+| `Fecha` | `YYYY-MM-DD` | `2024-01-15` |
+| `Desc` | Plain text | `Compra supermercado` |
+| `Cat` | One of the five categories | `Alimentación` |
+| `Tipo` | `Gasto` or `Ingreso` | `Gasto` |
+| `Monto` | Decimal number | `350.00` |
+| `Moneda` | `MXN`, `USD`, or `EUR` | `MXN` |
+| `Notas` | Plain text, may be empty | `Tienda de la esquina` |
+
+<Note>
+  The easiest way to produce a valid import file is to export from the app itself and use that file as your source. Manually created files must follow the column order exactly.
+</Note>
+
+## Local storage
+
+All transactions are stored in your browser's `localStorage` under the key `finanzas_movimientos` as a JSON array.
+
+```json
+[
+  {
+    "id": "1700000000000",
+    "fecha": "2024-01-15",
+    "descripcion": "Compra supermercado",
+    "tipo": "Gasto",
+    "categoria": "Alimentación",
+    "monto": 350.00,
+    "moneda": "MXN",
+    "notas": "Tienda de la esquina"
+  }
+]
+```
+
+### Important limitations
+
+- Data is tied to the browser and device where you entered it. Switching browsers or devices means starting fresh unless you import a CSV backup.
+- Clearing your browser's site data or using private/incognito mode will erase stored transactions.
+- There is no server sync — no data ever leaves your device.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Transactions" icon="list" href="/features/transactions">
+    Add and manage the transactions that make up your exported data.
+  </Card>
+  <Card title="Offline support" icon="wifi-slash" href="/pwa/offline-support">
+    Learn how the app works without an internet connection.
+  </Card>
+</CardGroup>
